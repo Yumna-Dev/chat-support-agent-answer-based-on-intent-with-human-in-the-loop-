@@ -1,0 +1,83 @@
+# ============================================================================
+# BUILD SYSTEM: Defines how the project is built and installed.
+# Using 'uv_build' (2025 standard) which is significantly faster than setuptools.
+# ============================================================================
+[build-system]
+requires = ["uv_build>=0.7.16,<0.8.0"]
+build-backend = "uv_build" # Modern backend optimized for performance
+
+# ============================================================================
+# PROJECT METADATA: Core information about your package.
+# ============================================================================
+[project]
+name = "module-1"
+version = "0.1.0"
+description = "LangChain v1.0 Crash Course - Module 1: LangGraph Foundations"
+readme = "README.md"
+requires-python = ">=3.10" # Ensures modern Python version
+
+# Core dependencies installed by default via 'uv sync'
+dependencies = [
+    "langchain-core>=0.3.0",
+    "langgraph>=0.2.0",
+    "python-dotenv>=1.0.0", # Manages environment variables/API keys
+]
+
+# ============================================================================
+# OPTIONAL DEPENDENCIES (EXTRAS):
+# Allows students to install only the libraries for the AI providers they use.
+# Use: uv sync --extra <name>
+# ============================================================================
+[project.optional-dependencies]
+openai = ["langchain-openai>=1.1.6"]        # Install: uv sync --extra openai
+google = ["langchain-google-genai>=4.1.2"]  # Install: uv sync --extra google
+anthropic = ["langchain-anthropic>=0.2.0"]  # Install: uv sync --extra anthropic
+
+# ============================================================================
+# ENTRY POINTS: Creates a command-line shortcut for your code.
+# Command: 'uv run run-agent'
+# ============================================================================
+[project.scripts]
+run-agent = "src.module_1.agent:main" # Maps terminal command to Python function
+
+# ============================================================================
+# UV CONFIGURATION: Specific settings for the 'uv' tool.
+# ============================================================================
+[tool.uv]
+package = true # Treats this folder as a package so 'run-agent' works
+
+# Tools for developers/students to maintain code quality (not needed for production)
+dev-dependencies = [
+    "pytest>=8.0.0",          # Testing framework
+    "pytest-asyncio>=0.23.0", # Needed for async LangChain code
+    "ruff>=0.4.0",            # High-speed Linter/Formatter
+    "black>=24.0.0",          # Strict code formatter
+    "mypy>=1.10.0",           # Static type checker
+]
+
+# ============================================================================
+# TOOL CONFIGURATIONS: Settings for Linter, Formatter, and Tester.
+# ============================================================================
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+# E/W: Errors/Warnings, F: Pyflakes, I: Isort (sorting imports), N: Naming
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501"] # Ignore "line too long" errors (Black handles this)
+
+[tool.black]
+line-length = 88 # Standard formatting width
+target-version = ["py310"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true      # Alerts if a function says it returns one thing but returns another
+warn_unused_ignores = true  # Cleans up unnecessary comments
+disallow_untyped_defs = true # Forces to use Type Hints for better code quality
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto" # Automatically handles 'async def' test functions
+testpaths = ["tests"] # Tells pytest where to look for test files

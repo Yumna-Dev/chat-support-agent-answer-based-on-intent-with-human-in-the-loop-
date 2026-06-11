@@ -1,0 +1,71 @@
+# =============================================================================
+# LangChain Module 1 - Git Ignore Configuration
+# =============================================================================
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+*.env
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# IDE and editors
+.idea/
+.vscode/settings.json.local
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.spyderproject
+.spyproject
+
+# OS generated
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+logs/
+interactions.jsonl
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# uv
+# Note: Include uv.lock for reproducible builds, exclude for flexibility
+# uv.lock

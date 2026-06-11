@@ -1,0 +1,59 @@
+$ uv run python -m src.module_1.agent
+<frozen runpy>:128: RuntimeWarning: 'src.module_1.agent' found in sys.modules after import of package 'src.module_1', but prior to execution of 'src.module_1.agent'; this may result in unpredictable behaviour
+============================================================
+CUSTOMER SUPPORT AGENT — MODULE 1 DEMO
+============================================================
+
+--- Test Case 1 ---
+Customer: Hi, I have a question about my recent bill. There's a charge I don't recognize.
+
+Intent: billing
+Sentiment: negative
+Escalated: False
+
+Agent Response:
+
+----------------------------------------
+
+--- Test Case 2 ---
+Customer: This is ridiculous! I've been waiting for a refund for 3 weeks! I want to speak to a manager!
+
+Intent: billing
+Sentiment: negative
+Escalated: True
+
+Agent Response:
+I understand this is important to you, and I want to make sure you get the best possible help. I'm connecting you with a member of our support team who can assist you further. They'll be with you shortly. Is there anything else you'd like me to note for them?
+----------------------------------------
+
+--- Test Case 3 ---
+Customer: How do I reset my password?
+
+Intent: account
+Sentiment: neutral
+Escalated: False
+
+Agent Response:
+
+----------------------------------------
+
+--- Test Case 4 ---
+Customer: I just wanted to say your product is amazing. Thanks!
+
+Intent: feedback
+
+----------------------------------------
+
+--- Test Case 4 ---
+Customer: I just wanted to say your product is amazing. Thanks!
+
+Intent: feedback
+Sentiment: positive
+Escalated: False
+
+Sentiment: positive
+Escalated: False
+
+Agent Response:
+Thank you so much for the kind words! We're thrilled you're enjoying our product. If there’s anything else we can do to help you get even more value, or if you have ideas for features, we’d love to hear them. I’m here to help with any questions you have—just let me know.
+----------------------------------------
